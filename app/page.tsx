@@ -184,71 +184,27 @@ function ChapterScreen({ chapter }: { chapter: { label: string; title: string } 
 /* ─── Loading Screen — clean RDR2 style ─── */
 function LoadingScreen({ onDone }: { onDone: () => void }) {
   const [hidden, setHidden] = useState(false);
-  const [slide, setSlide] = useState(0);
-
-  const images = ['/img/profile.jpeg', '/img/udaan.jpeg', '/img/hokago.jpeg'];
-
   useEffect(() => {
-    const slideInt = setInterval(() => setSlide(s => (s + 1) % images.length), 1500);
-    const t = setTimeout(() => { setHidden(true); setTimeout(onDone, 800); }, 4500);
-    return () => { clearInterval(slideInt); clearTimeout(t); };
-  }, [onDone, images.length]);
-
+    const t = setTimeout(() => { setHidden(true); setTimeout(onDone, 600); }, 3000);
+    return () => clearTimeout(t);
+  }, [onDone]);
   return (
     <div id="loading-screen" className={hidden ? 'hidden' : ''}>
-      {/* Cinematic Vintage Slideshow Background */}
-      <div className="loading-bg-slideshow">
-        {images.map((img, i) => (
-          <div key={img} style={{ position: 'absolute', inset: 0 }}>
-            <Image 
-              src={img} 
-              alt="Vintage background" 
-              fill 
-              style={{ 
-                objectFit: 'cover', 
-                opacity: slide === i ? 0.35 : 0, 
-                transition: 'opacity 1.5s ease',
-                filter: 'sepia(1) contrast(1.2) brightness(0.6) blur(2px)' 
-              }} 
-              priority
-            />
-          </div>
-        ))}
-        <div className="loading-vignette" />
+      <div className="loading-ornament">
+        <div className="loading-orn-line" />
+        <div className="loading-orn-diamonds">
+          <span>◆</span>
+          <span>◆</span>
+          <span>◆</span>
+        </div>
+        <div className="loading-orn-line" />
       </div>
-
-      {/* Main Content */}
-      <div className="loading-content-wrapper">
-        <div className="loading-ornament">
-          <div className="loading-orn-line" />
-          <div className="loading-orn-diamonds">
-            <span>◆</span>
-            <span>◆</span>
-            <span>◆</span>
-          </div>
-          <div className="loading-orn-line" />
-        </div>
-        <div className="loading-title-block">
-          <div className="loading-logo">THE CHRONICLE</div>
-        </div>
-        <div className="loading-bar-wrap">
-          <div className="loading-bar-container"><div className="loading-bar" /></div>
-          <div className="loading-text">Loading World…</div>
-        </div>
+      <div className="loading-title-block">
+        <div className="loading-logo">THE CHRONICLE</div>
       </div>
-
-      {/* RDR2 Revolver Cylinder Spinner */}
-      <div className="loading-spinner">
-        <svg viewBox="0 0 100 100" className="revolver-cylinder">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#a4803a" strokeWidth="2" />
-          <circle cx="50" cy="50" r="12" fill="none" stroke="#a4803a" strokeWidth="1.5" />
-          {[0, 60, 120, 180, 240, 300].map(angle => {
-            const rad = angle * Math.PI / 180;
-            const x = 50 + Math.cos(rad) * 28;
-            const y = 50 + Math.sin(rad) * 28;
-            return <circle key={angle} cx={x} cy={y} r="10" fill="none" stroke="#a4803a" strokeWidth="1.5" />;
-          })}
-        </svg>
+      <div className="loading-bar-wrap">
+        <div className="loading-bar-container"><div className="loading-bar" /></div>
+        <div className="loading-text">Loading World…</div>
       </div>
     </div>
   );
