@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sayumdey.vercel.app"),
   title: "Sayum Dey (Sayum Samir Dey) — Game Developer & World Builder",
   description:
     "Official portfolio of Sayum Dey (Sayum Samir Dey), a Game Developer specializing in Unity, horror, and casual games. Creator of POSTED, Hokaga, and Udaan.",
   keywords: ["Sayum Dey", "Sayum Samir Dey", "Game Developer", "Unity Developer", "Portfolio", "POSTED", "Hokaga", "Udaan", "Indie Game Developer", "Kolkata"],
   authors: [{ name: "Sayum Dey" }],
+  robots: "index, follow",
   openGraph: {
     title: "Sayum Dey (Sayum Samir Dey) — Game Developer",
     description: "Official portfolio of Sayum Dey (Sayum Samir Dey). Game Developer & World Builder. Projects: Udaan, Hokaga, POSTED.",
-    url: "https://sayum-portfolio-final.vercel.app",
+    url: "https://sayumdey.vercel.app",
     siteName: "Sayum Dey Portfolio",
     type: "website",
   },
