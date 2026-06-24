@@ -2334,6 +2334,19 @@ footer p {
    RESPONSIVE
    ============================================================ */
 @media (max-width:900px) {
+  #custom-cursor {
+    display: none !important;
+  }
+
+  #film-grain {
+    display: none !important; /* Huge performance save on mobile */
+  }
+
+  /* Restore cursors on mobile/tablets */
+  body, a, button, input, textarea, select, [role="button"], .project-card, .lightbox-overlay, .gallery-btn {
+    cursor: auto !important;
+  }
+
   .journal-book {
     grid-template-columns: 1fr;
   }

@@ -93,8 +93,14 @@ const QUESTS = [
 function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null);
   const [clicked, setClicked] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 900px)').matches || ('ontouchstart' in window) || navigator.maxTouchPoints > 0) {
+      setIsMobile(true);
+      return;
+    }
+
     const el = ref.current;
     if (!el) return;
     let x = 0, y = 0, tx = 0, ty = 0;
@@ -127,6 +133,8 @@ function CustomCursor() {
       window.removeEventListener('mouseup', up);
     };
   }, []);
+
+  if (isMobile) return null;
 
   return (
     <div id="custom-cursor" ref={ref} className={clicked ? 'firing' : ''}>
