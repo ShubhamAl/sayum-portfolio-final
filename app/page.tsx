@@ -298,10 +298,11 @@ function WeaponWheel({ onNav }: { onNav: (id: string) => void }) {
                   fill={isHovered ? "url(#hoverGrad)" : "rgba(255,255,255,0.02)"}
                   stroke={isHovered ? "var(--war-red-glow)" : "rgba(201,162,39,0.2)"}
                   strokeWidth={isHovered ? "2" : "1"}
-                  style={{ cursor: 'pointer', transition: 'all 0.2s ease' }}
+                  style={{ cursor: 'pointer', transition: 'all 0.2s ease', WebkitTapHighlightColor: 'transparent' }}
                   filter={isHovered ? "url(#glow)" : "none"}
                   onMouseEnter={() => setHovered(s.id)}
                   onMouseLeave={() => setHovered(null)}
+                  onTouchStart={() => setHovered(s.id)}
                   onClick={() => handleNav(s.id)}
                 />
               );

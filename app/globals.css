@@ -2342,6 +2342,29 @@ footer p {
     display: none !important; /* Huge performance save on mobile */
   }
 
+  /* Add a rich gradient background for mobile to replace the film grain texture */
+  body {
+    background: radial-gradient(circle at 50% 10%, #1e120d 0%, #06040a 100%) !important;
+  }
+
+  /* Move the wheel trigger to a thumb-friendly bottom right Floating Action Button on mobile */
+  #wheel-trigger {
+    top: auto;
+    bottom: 2rem;
+    left: auto;
+    right: 1.5rem;
+    transform: none;
+    width: 54px;
+    height: 54px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 15px rgba(139,26,26,0.4);
+    background: #110b0a;
+  }
+
+  #wheel-trigger svg {
+    width: 26px;
+    height: 26px;
+  }
+
   /* Restore cursors on mobile/tablets */
   body, a, button, input, textarea, select, [role="button"], .project-card, .lightbox-overlay, .gallery-btn {
     cursor: auto !important;
