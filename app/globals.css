@@ -1705,10 +1705,20 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
 }
 
-.lightbox-close {
+.lightbox-counter {
   position: absolute;
-  top: -3.5rem;
-  right: 0;
+  top: -2.5rem;
+  left: 0;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--parchment-muted);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
   background: rgba(6, 4, 10, 0.85);
   border: 1px solid rgba(201, 162, 39, 0.4);
   padding: 0.6rem 1.2rem;
@@ -1716,10 +1726,13 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
   font-size: 0.6rem;
   color: var(--parchment-muted);
   cursor: pointer;
-  z-index: 10;
+  z-index: 100;
   transition: all 0.25s ease;
   letter-spacing: 0.3em;
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .lightbox-close:hover {
@@ -1758,11 +1771,11 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
 }
 
 .lightbox-prev {
-  left: -3.5rem;
+  left: 1.5rem;
 }
 
 .lightbox-next {
-  right: -3.5rem;
+  right: 1.5rem;
 }
 
 .lightbox-dots {
@@ -1789,20 +1802,6 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
   background: var(--war-red-glow);
   width: 14px;
   border-radius: 3px;
-}
-
-.lightbox-counter {
-  position: absolute;
-  top: -2.8rem;
-  left: 0;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  letter-spacing: 0.3em;
-  color: var(--parchment);
-  text-transform: uppercase;
-  background: rgba(6, 4, 10, 0.85);
-  border: 1px solid rgba(201, 162, 39, 0.4);
-  padding: 0.55rem 1rem;
 }
 
 /* ============================================================

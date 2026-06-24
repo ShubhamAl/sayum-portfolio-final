@@ -540,7 +540,9 @@ function Lightbox({ images, startIdx, onClose }: { images: string[]; startIdx: n
   return (
     <div className="lightbox-overlay" onClick={onClose}>
       <div className="lightbox-inner" onClick={e => e.stopPropagation()}>
-        <button className="lightbox-close" onClick={onClose} aria-label="Close">✕</button>
+        <button className="lightbox-close" onClick={onClose} aria-label="Close">
+          <span style={{ marginRight: '4px' }}>CLOSE</span> ✕
+        </button>
         <div className="lightbox-img-wrap">
           {images.map((img, i) => (
             <Image
