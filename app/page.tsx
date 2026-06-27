@@ -111,7 +111,7 @@ function CustomCursor() {
     };
     const down = () => setClicked(true);
     const up = () => setClicked(false);
-    
+
     let raf: number;
     const tick = () => {
       x += (tx - x) * 0.25; y += (ty - y) * 0.25;
@@ -119,16 +119,16 @@ function CustomCursor() {
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    
+
     window.addEventListener('mousemove', move);
     window.addEventListener('mouseover', over);
     window.addEventListener('mousedown', down);
     window.addEventListener('mouseup', up);
-    
-    return () => { 
-      cancelAnimationFrame(raf); 
-      window.removeEventListener('mousemove', move); 
-      window.removeEventListener('mouseover', over); 
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseover', over);
       window.removeEventListener('mousedown', down);
       window.removeEventListener('mouseup', up);
     };
@@ -142,16 +142,16 @@ function CustomCursor() {
         {/* Outer Brass Casing */}
         <circle cx="16" cy="16" r="14" fill="#a4803a" stroke="#4a3712" strokeWidth="1" />
         <circle cx="16" cy="16" r="12" stroke="#d4ab57" strokeWidth="0.5" />
-        
+
         {/* Inner Ring (Primer Pocket) */}
         <circle cx="16" cy="16" r="5.5" fill="#8a6c18" stroke="#3d2d0c" strokeWidth="1" />
-        
+
         {/* Primer (Copper/Silver) */}
         <circle cx="16" cy="16" r="4.5" fill="#c4aa8b" stroke="#615545" strokeWidth="0.5" />
-        
+
         {/* Firing Pin Dent (Appears on Click) */}
         <circle className="firing-pin" cx="16" cy="16" r="1.5" fill="#141414" opacity={clicked ? 1 : 0} style={{ transition: 'opacity 0.05s' }} />
-        
+
         {/* Engraved Dots for "MAGNUM" look */}
         <circle cx="16" cy="5" r="0.8" fill="#4a3712" />
         <circle cx="16" cy="27" r="0.8" fill="#4a3712" />
@@ -268,7 +268,7 @@ function WeaponWheel({ onNav }: { onNav: (id: string) => void }) {
         onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}
       >
         <div className="rdr-wheel" style={{ border: 'none', background: 'transparent', boxShadow: 'none' }}>
-          
+
           <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} viewBox="0 0 420 420">
             <defs>
               <radialGradient id="hoverGrad" cx="50%" cy="50%" r="50%">
@@ -276,11 +276,11 @@ function WeaponWheel({ onNav }: { onNav: (id: string) => void }) {
                 <stop offset="100%" stopColor="rgba(139,26,26,0.1)" />
               </radialGradient>
               <filter id="glow">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
               </filter>
             </defs>
-            
+
             {/* Dark background ring */}
             <circle cx="210" cy="210" r="180" fill="rgba(6,4,10,0.75)" stroke="rgba(201,162,39,0.3)" strokeWidth="1" />
             <circle cx="210" cy="210" r="60" fill="none" stroke="rgba(201,162,39,0.5)" strokeWidth="1.5" />
@@ -414,7 +414,7 @@ function AboutSection() {
   const handleDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setBountyClaimed(true);
-    
+
     // Trigger download programmatically
     const link = document.createElement('a');
     link.href = '/resume/resume 1.pdf';
@@ -596,7 +596,7 @@ function ProjectCard({ p, index }: { p: typeof PROJECTS[0]; index: number }) {
         {/* Gallery — click opens lightbox */}
         <div className="card-gallery" onClick={() => setLightboxOpen(true)} style={{ cursor: 'zoom-in' }}>
           {p.images.map((img, i) => (
-             <Image
+            <Image
               key={img}
               src={img}
               alt={`${p.title} screenshot ${i + 1}`}
@@ -727,7 +727,7 @@ function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.message || isSubmitting) return;
-    
+
     setIsSubmitting(true);
     try {
       await fetch('https://api.web3forms.com/submit', {
@@ -890,6 +890,30 @@ export default function ChroniclePortfolio() {
           <div className="footer-rule-line" />
         </div>
         <p>Sayum Dey &nbsp;·&nbsp; The Chronicle &nbsp;·&nbsp; Game Developer &nbsp;·&nbsp; World Builder</p>
+        
+        <div style={{ 
+          marginTop: '2.5rem', 
+          padding: '1.2rem', 
+          borderTop: '1px solid rgba(139, 26, 26, 0.2)', 
+          borderBottom: '1px solid rgba(139, 26, 26, 0.2)', 
+          background: 'linear-gradient(90deg, transparent, rgba(139, 26, 26, 0.05), transparent)', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          alignItems: 'center', 
+          gap: '0.6rem' 
+        }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--parchment)', display: 'flex', alignItems: 'center', gap: '0.4rem', letterSpacing: '0.05em', textTransform: 'uppercase', margin: 0 }}>
+            <span style={{ color: 'var(--war-red)' }}>✦</span>
+            Built with Whiskey & a Goddamn Plan by 
+            <a href="https://www.linkedin.com/in/shubham-alandkar-81716329a/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--parchment)', fontWeight: 600, borderBottom: '1px solid var(--crimson)', textDecoration: 'none', transition: 'all 0.2s ease', padding: '0 0.1rem' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--war-red)'; e.currentTarget.style.borderBottomColor = 'var(--war-red-glow)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--parchment)'; e.currentTarget.style.borderBottomColor = 'var(--crimson)'; }}>
+              Shubham
+            </a>
+            <span style={{ color: 'var(--war-red)' }}>✦</span>
+          </p>
+          <p style={{ fontSize: '0.75rem', color: 'var(--parchment-muted)', fontStyle: 'italic', margin: 0, letterSpacing: '0.08em' }}>
+            &quot;Just have a little FAITH!&quot;
+          </p>
+        </div>
       </footer>
     </>
   );

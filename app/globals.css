@@ -76,7 +76,16 @@ body {
 }
 
 /* Ensure the default cursor is completely hidden even on interactive elements */
-body, a, button, input, textarea, select, [role="button"], .project-card, .lightbox-overlay, .gallery-btn {
+body,
+a,
+button,
+input,
+textarea,
+select,
+[role="button"],
+.project-card,
+.lightbox-overlay,
+.gallery-btn {
   cursor: none !important;
 }
 
@@ -105,7 +114,8 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
 }
 
 #custom-cursor.firing svg {
-  transform: scale(0.85); /* Recoil effect */
+  transform: scale(0.85);
+  /* Recoil effect */
 }
 
 /* ─── Film Grain ─────────────────────────────────────────── */
@@ -1226,7 +1236,7 @@ body, a, button, input, textarea, select, [role="button"], .project-card, .light
   line-height: 1.75;
   color: var(--parchment-dim);
   font-weight: 400;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .journal-tags {
@@ -2250,15 +2260,26 @@ footer p {
 .bounty-popup-bg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(139, 26, 26, 0.4) 0%, rgba(0,0,0,0.95) 100%);
+  background: radial-gradient(circle at center, rgba(139, 26, 26, 0.4) 0%, rgba(0, 0, 0, 0.95) 100%);
   animation: bountyFadeBg 3.5s ease forwards;
 }
 
 @keyframes bountyFadeBg {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .bounty-popup-content {
@@ -2272,10 +2293,25 @@ footer p {
 }
 
 @keyframes bountyPop {
-  0% { opacity: 0; transform: scale(0.8); }
-  10% { opacity: 1; transform: scale(1); }
-  85% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.1); }
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
 }
 
 .bounty-star {
@@ -2290,7 +2326,7 @@ footer p {
   font-size: 4rem;
   color: var(--parchment);
   letter-spacing: 0.1em;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
   line-height: 1;
   margin-bottom: 0.5rem;
 }
@@ -2338,7 +2374,8 @@ footer p {
   }
 
   #film-grain {
-    display: none !important; /* Huge performance save on mobile */
+    display: none !important;
+    /* Huge performance save on mobile */
   }
 
   /* Add a rich gradient background for mobile to replace the film grain texture */
@@ -2355,7 +2392,7 @@ footer p {
     transform: none;
     width: 54px;
     height: 54px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 15px rgba(139,26,26,0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba(139, 26, 26, 0.4);
     background: #110b0a;
   }
 
@@ -2365,7 +2402,16 @@ footer p {
   }
 
   /* Restore cursors on mobile/tablets */
-  body, a, button, input, textarea, select, [role="button"], .project-card, .lightbox-overlay, .gallery-btn {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"],
+  .project-card,
+  .lightbox-overlay,
+  .gallery-btn {
     cursor: auto !important;
   }
 
@@ -2399,8 +2445,9 @@ footer p {
 }
 
 @media (max-width:600px) {
+
   /* Layout Paddings */
-  .chronicle-section > div {
+  .chronicle-section>div {
     padding: 3.5rem 1.25rem !important;
   }
 
@@ -2411,7 +2458,7 @@ footer p {
   .stat-sheet {
     padding: 2rem 1.25rem;
   }
-  
+
   .ledger-wrap {
     padding: 1.5rem 1rem;
   }
@@ -2420,7 +2467,7 @@ footer p {
   .landing-title {
     font-size: clamp(3.5rem, 15vw, 6rem);
   }
-  
+
   .section-title {
     font-size: 2.5rem;
   }
@@ -2434,7 +2481,7 @@ footer p {
   .bounty-title {
     font-size: 2.8rem;
   }
-  
+
   .bounty-subtitle {
     font-size: 0.65rem;
   }
@@ -2445,7 +2492,8 @@ footer p {
   }
 
   #weapon-wheel-overlay.open .rdr-wheel {
-    transform: scale(0.7) rotate(0deg); /* Fits within 320px screens */
+    transform: scale(0.7) rotate(0deg);
+    /* Fits within 320px screens */
   }
 }
 
@@ -2453,7 +2501,7 @@ footer p {
   .landing-title {
     font-size: clamp(2.5rem, 18vw, 4rem);
   }
-  
+
   #weapon-wheel-overlay.open .rdr-wheel {
     transform: scale(0.65) rotate(0deg);
   }
