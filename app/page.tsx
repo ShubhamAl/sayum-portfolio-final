@@ -371,9 +371,34 @@ function CompassNav({ active, onNav }: { active: string; onNav: (id: string) => 
    SECTION 1 — LANDING
    ================================================================ */
 function LandingSection() {
+  const [bgIdx, setBgIdx] = useState(0);
+  const heroImages = [
+    '/img/Hero/hero-1.png',
+    '/img/Hero/hero-2.png',
+    '/img/Hero/hero-3.png',
+    '/img/Hero/hero-4.png',
+    '/img/Hero/hero-5.jpg',
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBgIdx((prev) => (prev + 1) % heroImages.length);
+    }, 7000); // Change image every 7 seconds
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
+
   return (
     <section id="landing" className="chronicle-section">
-      <div className="landing-bg" />
+      <div className="landing-slideshow">
+        {heroImages.map((src, i) => (
+          <div
+            key={src}
+            className={`landing-slide ${i === bgIdx ? 'active' : ''}`}
+            style={{ backgroundImage: `url('${src}')` }}
+          />
+        ))}
+        <div className="landing-bg-overlay" />
+      </div>
       <div className="landing-scanlines" />
       {(['tl', 'tr', 'bl', 'br'] as const).map(c => <div key={c} className={`corner-ornament ${c}`} />)}
       <div className="landing-content">
