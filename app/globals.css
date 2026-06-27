@@ -1866,50 +1866,80 @@ select,
 }
 
 /* ============================================================
-   SECTION 4 — SKILLS (STAT SHEET — NO BARS)
+   SECTION 4 — SKILLS (STAT SHEET — COMPENDIUM STYLE)
    ============================================================ */
 #skills {
-  background: var(--void-3);
-  padding: 5rem 2rem;
+  background: #000;
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+#skills::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(139, 26, 26, 0.05) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .stat-sheet {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
-  background: #0d0a0d;
-  border: 1px solid rgba(201, 162, 39, 0.1);
-  padding: 3rem;
+  background: radial-gradient(circle at center, #230b0b 0%, #0c0808 100%);
+  border: 2px solid rgba(139, 26, 26, 0.3);
+  padding: 3.5rem;
   position: relative;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.95), 0 30px 60px rgba(0, 0, 0, 0.8);
 }
 
 .stat-sheet::before {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(201, 162, 39, 0.05);
+  border: 1px solid rgba(201, 162, 39, 0.15);
+  pointer-events: none;
+}
+
+.stat-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 4px);
   pointer-events: none;
 }
 
 .stat-sheet-header {
   text-align: center;
-  margin-bottom: 2.5rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+  position: relative;
+}
+
+.stat-sheet-header::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 26, 26, 0.8), transparent);
 }
 
 .stat-name {
   font-family: var(--font-heading);
-  font-size: 2.5rem;
-  color: var(--parchment);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.3rem;
+  font-size: 3.5rem;
+  color: #e5d8c3;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
 }
 
 .stat-alias {
   font-family: var(--font-body);
-  font-size: 0.55rem;
+  font-size: 0.65rem;
   letter-spacing: 0.4em;
-  color: var(--parchment-muted);
+  color: var(--gold);
   text-transform: uppercase;
 }
 
@@ -1917,153 +1947,140 @@ select,
 .skills-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 2.5rem;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
 }
 
 .skill-cat-title {
   font-family: var(--font-body);
-  font-size: 0.56rem;
-  letter-spacing: 0.4em;
-  color: var(--gold, #c9a227);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--parchment);
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1rem;
 }
 
 .skill-cat-title::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(138, 108, 24, 0.35), transparent);
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.4), transparent);
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .skill-chip {
   font-family: var(--font-body);
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   letter-spacing: 0.15em;
   color: var(--parchment-dim);
   text-transform: uppercase;
-  border: 1px solid rgba(212, 196, 154, 0.15);
-  padding: 0.35rem 0.8rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  border-left: 3px solid #8b1a1a;
+  padding: 0.5rem 1rem;
   transition: all 0.2s ease;
   position: relative;
-  overflow: hidden;
-}
-
-.skill-chip::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(139, 26, 26, 0.06);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
-}
-
-.skill-chip:hover::before {
-  transform: scaleX(1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
 .skill-chip:hover {
-  border-color: rgba(139, 26, 26, 0.4);
-  color: var(--parchment);
+  border-color: rgba(201, 162, 39, 0.6);
+  color: var(--gold);
+  background: rgba(139, 26, 26, 0.15);
+  box-shadow: 0 4px 15px rgba(139, 26, 26, 0.4);
+  transform: translateY(-2px);
 }
 
 /* Quest section */
 .quests-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.2), transparent);
-  margin-bottom: 2rem;
+  display: none;
 }
 
 .quests-label {
   font-family: var(--font-body);
-  font-size: 0.56rem;
-  letter-spacing: 0.4em;
-  color: var(--gold, #c9a227);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--parchment);
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1rem;
 }
 
 .quests-label::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(138, 108, 24, 0.35), transparent);
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.4), transparent);
 }
 
 .quests-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .quest-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.05), rgba(139, 26, 26, 0.04));
-  border: 1px solid rgba(201, 162, 39, 0.18);
-  padding: 1rem 1.4rem;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, rgba(20, 10, 10, 0.9), rgba(0, 0, 0, 0.9));
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  padding: 1.5rem 2rem;
   transition: all 0.25s ease;
   flex: 1;
-  min-width: 200px;
+  min-width: 250px;
   position: relative;
-  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.6);
 }
 
-.quest-card::after {
+.quest-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.4), transparent);
+  inset: 4px;
+  border: 1px solid rgba(139, 26, 26, 0.2);
+  pointer-events: none;
 }
 
 .quest-card:hover {
-  border-color: rgba(201, 162, 39, 0.4);
-  box-shadow: 0 8px 24px rgba(201, 162, 39, 0.08);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 30px rgba(139, 26, 26, 0.4), 0 8px 24px rgba(0,0,0,0.8);
   transform: translateY(-2px);
 }
 
 .quest-icon-wrap {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(201, 162, 39, 0.3));
 }
 
 .quest-details {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.3rem;
 }
 
 .quest-num {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
-  color: var(--gold, #c9a227);
+  font-size: 2rem;
+  color: var(--gold);
   line-height: 1;
-  text-shadow: 0 0 15px rgba(201, 162, 39, 0.3);
+  text-shadow: 0 0 15px rgba(201, 162, 39, 0.5);
 }
 
 .quest-desc {
   font-family: var(--font-body);
-  font-size: 0.5rem;
-  letter-spacing: 0.25em;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
   color: var(--parchment-muted);
   text-transform: uppercase;
 }
