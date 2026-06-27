@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import { Nothing_You_Could_Do } from "next/font/google";
 import "./globals.css";
+
+const scrawlFont = Nothing_You_Could_Do({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-scrawl",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sayumdey.vercel.app"),
@@ -25,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full">{children}</body>
+      <body className={`min-h-full ${scrawlFont.variable}`}>{children}</body>
     </html>
   );
 }

@@ -455,7 +455,11 @@ function AboutSection() {
   };
 
   return (
-    <section id="about" className="chronicle-section">
+    <section id="about" className="chronicle-section case-file-section">
+      <div className="about-bg-atmosphere">
+        <div className="dust-particles" />
+      </div>
+
       {bountyClaimed && (
         <div className="bounty-popup">
           <div className="bounty-popup-bg" />
@@ -466,52 +470,60 @@ function AboutSection() {
           </div>
         </div>
       )}
-      <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '5rem 2rem' }}>
+      <div className="case-file-container">
         <div className="section-header reveal">
           <div className="section-eyebrow">Chapter II</div>
           <h2 className="section-title">The Dossier</h2>
         </div>
-        <div className="journal-book reveal">
-          <div className="journal-spine" />
-          {/* LEFT PAGE */}
-          <div className="journal-page-left" style={{ justifyContent: 'center' }}>
-            <div className="poster-aged-overlay" />
-            <div className="wanted-poster" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, width: '100%' }}>
-              <div style={{ position: 'relative', width: '100%', maxWidth: '360px', display: 'flex' }}>
-                <Image src="/img/profile.jpeg" alt="Sayum Dey" width={400} height={520} style={{ width: '100%', height: 'auto', objectFit: 'contain', filter: 'sepia(0.4) contrast(1.1) brightness(0.9) drop-shadow(0 15px 40px rgba(0,0,0,0.9))' }} priority />
+        
+        <div className="case-file-wrapper reveal">
+          <div className="case-file-stamp">CONFIDENTIAL</div>
+          
+          <div className="case-file-dossier">
+            <div className="dossier-spine" />
+            
+            {/* LEFT PAGE */}
+            <div className="case-file-page-left">
+              <div className="poster-aged-overlay" />
+              {/* Removed flex: 1 to prevent empty space around poster */}
+              <div className="wanted-poster" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', margin: 'auto 0' }}>
+                <div style={{ position: 'relative', width: '100%', maxWidth: '360px', display: 'flex' }}>
+                  <Image src="/img/profile.jpeg" alt="Sayum Dey" width={400} height={520} style={{ width: '100%', height: 'auto', objectFit: 'contain', filter: 'sepia(0.4) contrast(1.1) brightness(0.9) drop-shadow(0 15px 40px rgba(0,0,0,0.9))' }} priority />
+                </div>
               </div>
+              <a href="/resume/resume 1.pdf" onClick={handleDownload} className="resume-dl-btn">
+                <span>✦ Claim Bounty — Download CV</span>
+              </a>
+              <div className="dossier-page-num left">I</div>
             </div>
-            <a href="/resume/resume 1.pdf" onClick={handleDownload} className="resume-dl-btn" style={{ marginTop: 'auto' }}>
-              <span>✦ Claim Bounty — Download CV</span>
-            </a>
-            <div className="journal-page-num left">I</div>
-          </div>
-          {/* RIGHT PAGE */}
-          <div className="journal-page-right">
-            <div className="journal-lines" />
-            <div className="journal-date">2026 · Kolkata, India</div>
-            <h3 className="journal-heading">Sayum Dey</h3>
-            <div className="journal-entry">
-              <div className="journal-entry-label">Identity</div>
-              <p className="journal-text">Game Developer. I focus on building strong story concepts, engaging gameplay mechanics, and core ideas, bringing them to life with programming.</p>
-            </div>
-            <div className="journal-entry">
-              <div className="journal-entry-label">Experience</div>
-              <p className="journal-text">I didn&apos;t learn my trade by just sitting back and watching tutorials. I gained my experience out in the field — by actually building, troubleshooting, and finishing games.</p>
-            </div>
-            <div className="journal-entry">
-              <div className="journal-entry-label">Philosophy</div>
-              <p className="journal-text">The work is never truly finished. I am still learning, still adapting, and always striving to become a better developer with every single project I touch.</p>
-            </div>
-            <div className="journal-entry">
-              <div className="journal-entry-label">Known Arsenal</div>
-              <div className="journal-tags">
-                {['Unity Engine', 'C#', 'Git', 'Game Design', 'Level Design', 'UI / UX', 'Sound Design', 'Mobile Dev'].map(t => (
-                  <span key={t} className="journal-tag">{t}</span>
-                ))}
+            
+            {/* RIGHT PAGE */}
+            <div className="case-file-page-right">
+              <div className="dossier-lines" />
+              <div className="dossier-date">2026</div>
+              <h3 className="dossier-heading">Sayum Dey</h3>
+              <div className="dossier-entry">
+                <div className="dossier-entry-label">Identity</div>
+                <p className="dossier-text">Game Developer. I focus on building strong story concepts, engaging gameplay mechanics, and core ideas, bringing them to life with programming.</p>
               </div>
+              <div className="dossier-entry">
+                <div className="dossier-entry-label">Experience</div>
+                <p className="dossier-text">I didn&apos;t learn my trade by just sitting back and watching tutorials. I gained my experience out in the field — by actually building, troubleshooting, and finishing games.</p>
+              </div>
+              <div className="dossier-entry">
+                <div className="dossier-entry-label">Philosophy</div>
+                <p className="dossier-text">The work is never truly finished. I am still learning, still adapting, and always striving to become a better developer with every single project I touch.</p>
+              </div>
+              <div className="dossier-entry">
+                <div className="dossier-entry-label">Known Arsenal</div>
+                <div className="dossier-tags">
+                  {['Unity Engine', 'C#', 'Git', 'Game Design', 'Level Design', 'UI / UX', 'Sound Design', 'Mobile Dev'].map(t => (
+                    <span key={t} className="journal-tag">[ {t.toUpperCase()} ]</span>
+                  ))}
+                </div>
+              </div>
+              <div className="dossier-page-num right">II</div>
             </div>
-            <div className="journal-page-num right">II</div>
           </div>
         </div>
       </div>
@@ -915,21 +927,21 @@ export default function ChroniclePortfolio() {
           <div className="footer-rule-line" />
         </div>
         <p>Sayum Dey &nbsp;·&nbsp; The Chronicle &nbsp;·&nbsp; Game Developer &nbsp;·&nbsp; World Builder</p>
-        
-        <div style={{ 
-          marginTop: '2.5rem', 
-          padding: '1.2rem', 
-          borderTop: '1px solid rgba(139, 26, 26, 0.2)', 
-          borderBottom: '1px solid rgba(139, 26, 26, 0.2)', 
-          background: 'linear-gradient(90deg, transparent, rgba(139, 26, 26, 0.05), transparent)', 
-          display: 'flex', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
-          gap: '0.6rem' 
+
+        <div style={{
+          marginTop: '2.5rem',
+          padding: '1.2rem',
+          borderTop: '1px solid rgba(139, 26, 26, 0.2)',
+          borderBottom: '1px solid rgba(139, 26, 26, 0.2)',
+          background: 'linear-gradient(90deg, transparent, rgba(139, 26, 26, 0.05), transparent)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '0.6rem'
         }}>
           <p style={{ fontSize: '0.85rem', color: 'var(--parchment)', display: 'flex', alignItems: 'center', gap: '0.4rem', letterSpacing: '0.05em', textTransform: 'uppercase', margin: 0 }}>
             <span style={{ color: 'var(--war-red)' }}>✦</span>
-            Built with Whiskey & a Goddamn Plan by 
+            Built with Whiskey & a Goddamn Plan by
             <a href="https://www.linkedin.com/in/shubham-alandkar-81716329a/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--parchment)', fontWeight: 600, borderBottom: '1px solid var(--crimson)', textDecoration: 'none', transition: 'all 0.2s ease', padding: '0 0.1rem' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--war-red)'; e.currentTarget.style.borderBottomColor = 'var(--war-red-glow)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--parchment)'; e.currentTarget.style.borderBottomColor = 'var(--crimson)'; }}>
               Shubham
             </a>
