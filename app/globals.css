@@ -2487,16 +2487,17 @@ footer p {
     cursor: auto !important;
   }
 
-  .journal-book {
+  .case-file-dossier {
     grid-template-columns: 1fr;
   }
 
-  .journal-spine {
+  .dossier-spine {
     display: none;
   }
 
-  .journal-page-right {
+  .case-file-page-right {
     border-left: 1px solid rgba(201, 162, 39, 0.07);
+    border-top: none;
   }
 
   .skills-grid {
@@ -2517,6 +2518,9 @@ footer p {
 }
 
 @media (max-width:600px) {
+  #about.case-file-section {
+    padding: 3.5rem 1.25rem !important;
+  }
 
   /* Layout Paddings */
   .chronicle-section>div {
